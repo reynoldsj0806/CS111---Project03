@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charts | Athletics Injury Survey</title>
+    <!-- This same stylesheet is used by all four pages. -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Athletics Injury Survey</h1>
+    <p>CS 111 – Project 03</p>
+    <!-- Keep this navigation menu on every page. -->
+    <p>
+        <a href="index.html">Home</a> |
+        <a href="analysis.html">Data and Analysis</a> |
+        <a href="charts.html">Charts</a> |
+        <a href="results.html">Results and Conclusions</a>
+    </p>
+    <hr>
+
+    <h2>Survey Charts</h2>
+    <p>These three charts summarize the results of the 25 survey responses.</p>
+
+    <!-- Load the Chart.js library before creating any charts. -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <h3>Percent of Injuries Total</h3>
+    <p>44% of students reported an injury (11 of 25) and 56% did not (14 of 25).</p>
+    <canvas width="500" height="300" id="injuryChart" role="img" aria-label="44% of students reported an injury (11 of 25) and 56% did not (14 of 25).">44% of students reported an injury (11 of 25) and 56% did not (14 of 25).</canvas>
+    <script>
+        new Chart(document.getElementById('injuryChart'), {
+            type: 'pie',
+            data: {
+                labels: ['Yes (44%)', 'No (56%)'],
+                datasets: [{ label: 'Percent', data: [44, 56], backgroundColor: ['#4472c4', '#ed7d31'] }]
+            },
+            options: {
+                responsive: false,
+                plugins: {
+                    title: { display: true, text: 'Percent of Injuries Total' },
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+    </script>
+
+    <h3>Injuries vs. Athletic Hours</h3>
+    <p>Injured students averaged 12.91 practice hours and 3.73 competition hours. Uninjured students averaged 9.71 and 4.14.</p>
+    <canvas width="500" height="300" id="hoursChart" role="img" aria-label="Injured students averaged 12.91 practice hours and 3.73 competition hours. Uninjured students averaged 9.71 and 4.14.">Injured students averaged 12.91 practice hours and 3.73 competition hours. Uninjured students averaged 9.71 and 4.14.</canvas>
+    <script>
+        new Chart(document.getElementById('hoursChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Avg Practice Hours', 'Avg Competition Hours'],
+                datasets: [
+                    { label: 'Injury: Yes', data: [12.91, 3.73], backgroundColor: '#4472c4' },
+                    { label: 'Injury: No', data: [9.71, 4.14], backgroundColor: '#ed7d31' }
+                ]
+            },
+            options: {
+                responsive: false,
+                plugins: {
+                    title: { display: true, text: 'Injuries vs. Athletic Hours' },
+                    legend: { display: true, position: 'bottom' }
+                },
+                scales: { y: { beginAtZero: true, title: { display: true, text: 'Average Hours' } } }
+            }
+        });
+    </script>
+
+    <h3>Average Sleep Hours vs. Injury</h3>
+    <p>Injured students averaged 7.00 hours of sleep and uninjured students averaged 7.36.</p>
+    <canvas width="500" height="300" id="sleepChart" role="img" aria-label="Injured students averaged 7.00 hours of sleep and uninjured students averaged 7.36.">Injured students averaged 7.00 hours of sleep and uninjured students averaged 7.36.</canvas>
+    <script>
+        new Chart(document.getElementById('sleepChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Injury: Yes', 'Injury: No'],
+                datasets: [{ label: 'Avg Sleep Hours', data: [7.00, 7.36], backgroundColor: '#002060' }]
+            },
+            options: {
+                responsive: false,
+                plugins: {
+                    title: { display: true, text: 'Average Sleep Hours vs. Injury' },
+                    legend: { display: false, position: 'bottom' }
+                },
+                scales: { y: { beginAtZero: true, title: { display: true, text: 'Average Sleep Hours' } } }
+            }
+        });
+    </script>
+
+</body>
+</html>
